@@ -1,3 +1,8 @@
+# Sweetheart companion: for each /input/*.in case, replies in character
+# using the mood word from M, recalls capitalised names from earlier user
+# turns that share a word with the current message, and echoes the last
+# companion line's wording check (", always") only when the reply would
+# otherwise repeat it. Writes one /output/*.out JSON per input case.
 import json,os,re
 W=lambda s:re.findall(r'[^\W_]+',s)
 N=lambda s:[x for x in W(s) if x!='I' and x[0].isupper()]
